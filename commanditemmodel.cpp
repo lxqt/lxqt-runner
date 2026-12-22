@@ -358,9 +358,10 @@ QVariant CommandSourceItemModel::data(const QModelIndex &index, int role) const
  ************************************************/
 bool CommandSourceItemModel::isOutDated() const
 {
-    for (const CommandProvider* provider : std::as_const(mProviders))
+    QListIterator<CommandProvider*> i(mProviders);
+    while (i.hasNext())
     {
-        if (provider->isOutDated())
+        if (i.next()->isOutDated())
             return true;
     }
 
@@ -375,12 +376,13 @@ void CommandSourceItemModel::rebuild()
 {
     emit layoutAboutToBeChanged();
     // FIXME: is this implementation correct?
-    for (CommandProvider* provider : std::as_const(mProviders))
+    QListIterator<CommandProvider*> i(mProviders);
+    while (i.hasNext())
     {
-        if (provider->isOutDated())
-            provider->rebuild();
+        CommandProvider *p = i.next();
+        if (p->isOutDated())
+            p->rebuild();
     }
-
     emit layoutChanged();
 }
 
@@ -409,12 +411,14 @@ void CommandSourceItemModel::clearHistory()
 const CommandProviderItem *CommandSourceItemModel::command(int row) const
 {
     int n = row;
-    for (CommandProvider* provider : std::as_const(mProviders))
+    QListIterator<CommandProvider*> i(mProviders);
+    while (i.hasNext())
     {
-        if (n < provider->count())
-            return provider->at(n);
-
-        n -= provider->count();
+        CommandProvider *p = i.next();
+        if (n < p->count())
+            return p->at(n);
+        else
+            n -=p->count();
     }
 
     return 0;

@@ -332,33 +332,37 @@ void AppLinkProvider::update()
 
     // use libqtxdg XdgMenu to get installed apps
     doUpdate(mXdgMenu->xml().documentElement(), newItems);
-
-    for (auto it = begin(); it != end(); )
     {
-        AppLinkItem *item = static_cast<AppLinkItem*>(*it);
-        AppLinkItem *newItem = newItems.take(item->command());
-        if (newItem)
-        {
-            *item = *newItem; // Copy by value, not pointer!
-            // After the item is copied, the original "updateIcon" call queued
-            // on the newItem object is never called since the object iss going to
-            // be deleted. Hence we need to call it on the copied item manually.
-            // Otherwise the copied item will have no icon.
-            // FIXME: this is a dirty hack and it should be made cleaner later.
-            if(item->icon().isNull())
-                QMetaObject::invokeMethod(item, "updateIcon", Qt::QueuedConnection);
-            delete newItem;
-        }
-        else
-        {
-            it = erase(it);
-            delete item;
+        QMutableListIterator<CommandProviderItem*> i(*this);
+        while (i.hasNext()) {
+            AppLinkItem *item = static_cast<AppLinkItem*>(i.next());
+            AppLinkItem *newItem = newItems.take(item->command());
+            if (newItem)
+            {
+                *(item) = *newItem;  // Copy by value, not pointer!
+                // After the item is copied, the original "updateIcon" call queued
+                // on the newItem object is never called since the object iss going to
+                // be deleted. Hence we need to call it on the copied item manually.
+                // Otherwise the copied item will have no icon.
+                // FIXME: this is a dirty hack and it should be made cleaner later.
+                if(item->icon().isNull())
+                    QMetaObject::invokeMethod(item, "updateIcon", Qt::QueuedConnection);
+                delete newItem;
+            }
+            else
+            {
+                i.remove();
+                delete item;
+            }
         }
     }
 
-    for (AppLinkItem* item : std::as_const(newItems))
     {
-        append(item);
+        QHashIterator<QString, AppLinkItem*> i(newItems);
+        while (i.hasNext())
+        {
+            append(i.next().value());
+        }
     }
 
     emit changed();
