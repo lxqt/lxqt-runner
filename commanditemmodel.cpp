@@ -374,8 +374,8 @@ bool CommandSourceItemModel::isOutDated() const
 void CommandSourceItemModel::rebuild()
 {
     emit layoutAboutToBeChanged();
-    // FIXME: is this implementation correct?
-    for (CommandProvider* provider : std::as_const(mProviders))
+
+    for (const CommandProvider* provider : std::as_const(mProviders))
     {
         if (provider->isOutDated())
             provider->rebuild();
@@ -409,7 +409,7 @@ void CommandSourceItemModel::clearHistory()
 const CommandProviderItem *CommandSourceItemModel::command(int row) const
 {
     int n = row;
-    for (CommandProvider* provider : std::as_const(mProviders))
+    for (const CommandProvider* provider : std::as_const(mProviders))
     {
         if (n < provider->count())
             return provider->at(n);
@@ -439,7 +439,7 @@ const CommandProviderItem *CommandSourceItemModel::command(const QModelIndex &in
 void CommandSourceItemModel::setCommand(const QString& command)
 {
     mCustomCommandProvider->setCommand(command);
-    for (ExternalProvider* const externalProvider : std::as_const(mExternalProviders))
+    for (const ExternalProvider* externalProvider : std::as_const(mExternalProviders))
     {
         externalProvider->setSearchTerm(command);
     }

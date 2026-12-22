@@ -356,7 +356,7 @@ void AppLinkProvider::update()
         }
     }
 
-    for (AppLinkItem* item : std::as_const(newItems))
+    for (const AppLinkItem* item : std::as_const(newItems))
     {
         append(item);
     }
@@ -934,7 +934,7 @@ void ExternalProvider::newListOfMaps(QList<QMap<QString,QString> > maps)
     qDeleteAll(*this);
     clear();
 
-    for(auto map : std::as_const(maps))
+    for(const auto map : std::as_const(maps))
     {
         ExternalProviderItem *item  = new ExternalProviderItem();
         if (item->setData(map))
