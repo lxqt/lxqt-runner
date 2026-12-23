@@ -28,6 +28,8 @@
 #if !defined(mylistview_h)
 #define mylistview_h
 
+#include <utility>
+
 #include <QListView>
 #include <QDebug>
 
@@ -49,10 +51,10 @@ protected:
             return QSize{};
 
         QSize s{0, 0};
-        for (int i = 0, i_e = qMin(mShownCount, model()->rowCount(QModelIndex{})); i != i_e; ++i)
+        for (int i = 0, i_e = std::min(mShownCount, model()->rowCount(QModelIndex{})); i != i_e; ++i)
         {
             const QSize s_i = sizeHintForIndex(m->index(i, 0, QModelIndex{}));
-            s.rwidth() = qMax(s.width(), s_i.width());
+            s.rwidth() = std::max(s.width(), s_i.width());
             s.rheight() += s_i.height();
         }
         return s;

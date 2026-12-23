@@ -31,6 +31,9 @@
 
 #include "providers.h"
 #include "yamlparser.h"
+
+#include <utility>
+
 #include <XdgDesktopFile>
 #include <XdgMenu>
 #include <XmlHelper>
@@ -223,10 +226,7 @@ void AppLinkItem::operator=(const AppLinkItem &other)
  ************************************************/
 unsigned int AppLinkItem::rank(const QString &pattern) const
 {
-    unsigned int result =  qMax(stringRank(mProgram, pattern),
-                                stringRank(mTitle, pattern)
-                                );
-    return result;
+    return std::max(stringRank(mProgram, pattern), stringRank(mTitle, pattern));
 }
 
 
@@ -463,7 +463,7 @@ void HistoryProvider::AddCommand(const QString &command)
     }
 
     mHistoryFile->clear();
-    for (int i=0; i<qMin(length(), MAX_HISTORY); ++i)
+    for (int i=0; i < std::min(length(), (qsizetype) MAX_HISTORY); ++i)
     {
         QString key = QString::fromLatin1("%1").arg(i, 3, 10, QL1C('0'));
         mHistoryFile->setValue(key, static_cast<HistoryItem*>(at(i))->command());
