@@ -44,19 +44,18 @@ YamlParser::~YamlParser()
 
 void YamlParser::consumeLine(const QString &line)
 {
-    static QRegularExpression documentStart(QSL("---\\s*(\\[\\]\\s*)?"));
-    static QRegularExpression mapStart(QSL("(-\\s*)(\\w*)\\s*:(.*)$"));
-    static QRegularExpression mapEntry(QSL("(\\s*)(\\w*)\\s*:(.*)"));
-    static QRegularExpression continuation(QSL("(\\s*)(.*)"));
-    static QRegularExpression documentEnd(QSL("...\\s*"));
-    static QRegularExpression emptyLine(QSL("\\s*(#.*)?"));
+    static const QRegularExpression documentStart(QRegularExpression::anchoredPattern(QSL("---\\s*(\\[\\]\\s*)?")));
+    static const QRegularExpression mapStart(QRegularExpression::anchoredPattern(QSL("(-\\s*)(\\w*)\\s*:(.*)$")));
+    static const QRegularExpression mapEntry(QRegularExpression::anchoredPattern(QSL("(\\s*)(\\w*)\\s*:(.*)")));
+    static const QRegularExpression continuation(QRegularExpression::anchoredPattern(QSL("(\\s*)(.*)")));
+    static const QRegularExpression documentEnd(QRegularExpression::anchoredPattern(QSL("...\\s*")));
+    static const QRegularExpression emptyLine(QRegularExpression::anchoredPattern(QSL("\\s*(#.*)?")));
 
-    QString anchoredLine = QRegularExpression::anchoredPattern(line);
     QRegularExpressionMatch regexMatch;
 
     //qDebug() << line;
 
-    if (documentStart.match(anchoredLine).hasMatch())
+    if (documentStart.match(line).hasMatch())
     {
         m_ListOfMaps.clear();
         state = atdocumentstart;
@@ -66,12 +65,12 @@ void YamlParser::consumeLine(const QString &line)
     {
         // Skip
     }
-    else if (emptyLine.match(anchoredLine).hasMatch())
+    else if (emptyLine.match(line).hasMatch())
     {
         // Skip
     }
     else if ((state == atdocumentstart || state == inlist)
-             && (regexMatch = mapStart.match(anchoredLine)).hasMatch())
+             && (regexMatch = mapStart.match(line)).hasMatch())
     {
         m_ListOfMaps << QMap<QString, QString>();
         addEntryToCurrentMap(regexMatch.captured(2), regexMatch.captured(3));
@@ -79,18 +78,18 @@ void YamlParser::consumeLine(const QString &line)
         state = inlist;
     }
     else if (state == inlist
-             && (regexMatch = mapEntry.match(anchoredLine)).hasMatch()
+             && (regexMatch = mapEntry.match(line)).hasMatch()
              && regexMatch.captured(1).size() == m_CurrentIndent)
     {
         addEntryToCurrentMap(regexMatch.captured(2), regexMatch.captured(3));
     }
     else if (state == inlist
-             && (regexMatch = continuation.match(anchoredLine)).hasMatch()
+             && (regexMatch = continuation.match(line)).hasMatch()
              && regexMatch.captured(1).size() > m_CurrentIndent)
     {
         m_ListOfMaps.last()[m_LastKey].append(regexMatch.captured(2));
     }
-    else if ((state == atdocumentstart || state == inlist) && documentEnd.match(anchoredLine).hasMatch())
+    else if ((state == atdocumentstart || state == inlist) && documentEnd.match(line).hasMatch())
     {
         qDebug() << "emitting:" << m_ListOfMaps;
         emit newListOfMaps(m_ListOfMaps);
