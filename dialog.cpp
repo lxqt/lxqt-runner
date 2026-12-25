@@ -278,7 +278,7 @@ void Dialog::showEvent(QShowEvent *event)
                             topMargin = std::min(topMargin, aSize.height() - ui->panel->sizeHint().height());
                         }
                     }
-                    int w = std::clamp(aSize.width() * mWaylandWidth / 100, 400, aSize.width());
+                    int w = std::clamp(aSize.width() * mWaylandWidth / 100, std::min(400, aSize.width()), aSize.width());
                     setFixedWidth(w);
                     hMragin = std::max((aSize.width() - w), 0) / 2;
                     if (!mShowOnTop)
