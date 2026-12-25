@@ -32,7 +32,7 @@
 #include "commanditemmodel.h"
 #include "configuredialog/configuredialog.h"
 
-#include <utility>
+#include <algorithm>
 
 #include <LXQt/Globals>
 #include <LXQt/Settings>

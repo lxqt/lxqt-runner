@@ -28,7 +28,7 @@
 #if !defined(mylistview_h)
 #define mylistview_h
 
-#include <utility>
+#include <algorithm>
 
 #include <QListView>
 #include <QDebug>

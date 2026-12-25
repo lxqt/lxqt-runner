@@ -32,7 +32,7 @@
 #include "providers.h"
 #include "yamlparser.h"
 
-#include <utility>
+#include <algorithm>
 
 #include <XdgDesktopFile>
 #include <XdgMenu>
