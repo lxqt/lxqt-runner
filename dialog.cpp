@@ -32,6 +32,8 @@
 #include "commanditemmodel.h"
 #include "configuredialog/configuredialog.h"
 
+#include <algorithm>
+
 #include <LXQt/Globals>
 #include <LXQt/Settings>
 #include <LXQt/HtmlDelegate>
@@ -273,15 +275,15 @@ void Dialog::showEvent(QShowEvent *event)
                         }
                         if (mShowOnTop)
                         {
-                            topMargin = qMin(topMargin, aSize.height() - ui->panel->sizeHint().height());
+                            topMargin = std::min(topMargin, aSize.height() - ui->panel->sizeHint().height());
                         }
                     }
-                    int w = qBound(400, aSize.width() * mWaylandWidth / 100, aSize.width());
+                    int w = std::clamp(aSize.width() * mWaylandWidth / 100, std::min(400, aSize.width()), aSize.width());
                     setFixedWidth(w);
-                    hMragin = qMax((aSize.width() - w), 0) / 2;
+                    hMragin = std::max((aSize.width() - w), 0) / 2;
                     if (!mShowOnTop)
                     {
-                        topMargin = qMax(aSize.height() / 2 - ui->panel->sizeHint().height(), 0);
+                        topMargin = std::max(aSize.height() / 2 - ui->panel->sizeHint().height(), 0);
                     }
                 }
                 layershell->setMargins(QMargins(hMragin, topMargin, hMragin, 0));
@@ -499,7 +501,7 @@ void Dialog::realign()
     rect.moveCenter(desktop.center());
 
     if (mShowOnTop)
-        rect.moveTop(desktop.top() + qMin(mTopMargin, desktop.height() - ui->panel->sizeHint().height()));
+        rect.moveTop(desktop.top() + std::min(mTopMargin, desktop.height() - ui->panel->sizeHint().height()));
     else
         rect.moveTop(desktop.center().y() - ui->panel->sizeHint().height());
 
@@ -526,7 +528,7 @@ void Dialog::applySettings()
         mGlobalShortcut->changeShortcut(shortcut);
 
     mShowOnTop = mSettings->value(QL1S("dialog/show_on_top"), true).toBool();
-    mTopMargin = qMax(mSettings->value(QL1S("dialog/top_margin"), 0).toInt(), 0);
+    mTopMargin = std::max(mSettings->value(QL1S("dialog/top_margin"), 0).toInt(), 0);
 
     mClearOnRunning = mSettings->value(QL1S("dialog/clear_on_running"), true).toBool();
 
