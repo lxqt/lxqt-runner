@@ -358,10 +358,9 @@ QVariant CommandSourceItemModel::data(const QModelIndex &index, int role) const
  ************************************************/
 bool CommandSourceItemModel::isOutDated() const
 {
-    QListIterator<CommandProvider*> i(mProviders);
-    while (i.hasNext())
+    for (const CommandProvider* provider : std::as_const(mProviders))
     {
-        if (i.next()->isOutDated())
+        if (provider->isOutDated())
             return true;
     }
 
@@ -375,14 +374,13 @@ bool CommandSourceItemModel::isOutDated() const
 void CommandSourceItemModel::rebuild()
 {
     emit layoutAboutToBeChanged();
-    // FIXME: is this implementation correct?
-    QListIterator<CommandProvider*> i(mProviders);
-    while (i.hasNext())
+
+    for (const CommandProvider* provider : std::as_const(mProviders))
     {
-        CommandProvider *p = i.next();
-        if (p->isOutDated())
-            p->rebuild();
+        if (provider->isOutDated())
+            provider->rebuild();
     }
+
     emit layoutChanged();
 }
 
@@ -411,14 +409,12 @@ void CommandSourceItemModel::clearHistory()
 const CommandProviderItem *CommandSourceItemModel::command(int row) const
 {
     int n = row;
-    QListIterator<CommandProvider*> i(mProviders);
-    while (i.hasNext())
+    for (const CommandProvider* provider : std::as_const(mProviders))
     {
-        CommandProvider *p = i.next();
-        if (n < p->count())
-            return p->at(n);
-        else
-            n -=p->count();
+        if (n < provider->count())
+            return provider->at(n);
+
+        n -= provider->count();
     }
 
     return 0;
@@ -443,7 +439,7 @@ const CommandProviderItem *CommandSourceItemModel::command(const QModelIndex &in
 void CommandSourceItemModel::setCommand(const QString& command)
 {
     mCustomCommandProvider->setCommand(command);
-    for (ExternalProvider* const externalProvider : std::as_const(mExternalProviders))
+    for (const ExternalProvider* externalProvider : std::as_const(mExternalProviders))
     {
         externalProvider->setSearchTerm(command);
     }
