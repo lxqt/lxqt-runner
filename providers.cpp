@@ -886,7 +886,7 @@ ExternalProviderItem::ExternalProviderItem()
 
 bool ExternalProviderItem::setData(QMap<QString,QString> & data)
 {
-    if (! (data.contains(QL1S("title")) && data.contains(QL1S("dialog/monitor"))))
+    if (! (data.contains(QL1S("title")) && data.contains(QL1S("command"))))
     {
         return false;
     }
@@ -894,7 +894,7 @@ bool ExternalProviderItem::setData(QMap<QString,QString> & data)
     mTitle = data[QLatin1String("title")];
     mComment = data[QLatin1String("comment")];
     mToolTip = data[QSL("tooltip")];
-    mCommand = data[QL1S("dialog/monitor")];
+    mCommand = data[QL1S("command")];
     if (data.contains(QL1S("icon")))
         mIcon = QIcon::fromTheme(data[QL1S("icon")]);
 
