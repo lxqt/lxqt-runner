@@ -6,7 +6,7 @@
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="14"/>
         <source>Runner Settings</source>
-        <translation>Жөнелткіш баптаулары</translation>
+        <translation>Қолданбаларды іске қосқыш баптаулары</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="20"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="36"/>
         <source>Top margin</source>
-        <translation>Жоғарғы жиек</translation>
+        <translation>Жоғарғы шегініс</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="43"/>
@@ -37,8 +37,8 @@
         <location filename="../configuredialog/configuredialog.ui" line="57"/>
         <source>With multiple screens, if the window is shown on the focused screen,
 this value is only for the smallest screen. The minimum width is 400 px.</source>
-        <translation>Бірнеше экран болған кезде, егер терезе фокусталған экранда көрсетілсе,
-бұл мән тек ең кіші экран үшін қолданылады. Ең кіші ені — 400 пикс.</translation>
+        <translation>Бірнеше экран болып, терезе фокустағы экранда көрсетілсе,
+бұл мән ең кіші экранға ғана қолданылады. Ең кіші ені — 400 пикс.</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="61"/>
@@ -48,7 +48,7 @@ this value is only for the smallest screen. The minimum width is 400 px.</source
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="71"/>
         <source>Show on:</source>
-        <translation>Келесіде көрсету:</translation>
+        <translation>Көрсетілетін экран:</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="108"/>
@@ -63,12 +63,12 @@ this value is only for the smallest screen. The minimum width is 400 px.</source
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="81"/>
         <source>&lt;b&gt;Note&lt;/b&gt;: The size of top-level widgets are constrained to 2/3 of the desktop&apos;s height and width.</source>
-        <translation>&lt;b&gt;Ескертпе&lt;/b&gt;: Жоғарғы деңгейлі виджеттердің өлшемі жұмыс үстелінің биіктігі мен енінің 2/3 бөлігіне дейін шектелген.</translation>
+        <translation>&lt;b&gt;Ескертпе&lt;/b&gt;: Жоғарғы деңгейдегі виджеттердің ені мен биіктігі жұмыс үстелінің тиісті өлшемінің 2/3 бөлігінен аспайды.</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="84"/>
         <source>Show list with:</source>
-        <translation>Тізімді көрсету:</translation>
+        <translation>Тізімдегі элемент саны:</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="91"/>
@@ -83,7 +83,7 @@ this value is only for the smallest screen. The minimum width is 400 px.</source
     <message>
         <location filename="../configuredialog/configuredialog.ui" line="132"/>
         <source>Shortcut:</source>
-        <translation>Жарлық:</translation>
+        <translation>Пернелер тіркесімі:</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.cpp" line="61"/>
@@ -99,13 +99,13 @@ this value is only for the smallest screen. The minimum width is 400 px.</source
         <location filename="../configuredialog/configuredialog.cpp" line="71"/>
         <source>On Wayland, the shortcut has to be added
 in the compositor settings for &apos;lxqt-runner&apos;.</source>
-        <translation>Wayland жүйесінде &apos;lxqt-runner&apos; үшін жарлық
-композитор баптауларында қосылуы тиіс.</translation>
+        <translation>Wayland ортасында «lxqt-runner» үшін пернелер тіркесімін
+композитор баптауларынан қосыңыз.</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.cpp" line="83"/>
         <source>Focused screen</source>
-        <translation>Фокусталған экран</translation>
+        <translation>Фокустағы экран</translation>
     </message>
     <message>
         <location filename="../configuredialog/configuredialog.cpp" line="87"/>
@@ -115,7 +115,7 @@ in the compositor settings for &apos;lxqt-runner&apos;.</source>
     <message>
         <location filename="../configuredialog/configuredialog.cpp" line="96"/>
         <source>Reset</source>
-        <translation>Тастау</translation>
+        <translation>Бастапқы күйіне қайтару</translation>
     </message>
 </context>
 <context>
@@ -138,7 +138,7 @@ in the compositor settings for &apos;lxqt-runner&apos;.</source>
     <message>
         <location filename="../dialog.cpp" line="524"/>
         <source>Show/hide runner dialog</source>
-        <translation>Жөнелткіш сұхбатын көрсету/жасыру</translation>
+        <translation>Іске қосқыш диалогын көрсету/жасыру</translation>
     </message>
 </context>
 <context>
@@ -146,12 +146,12 @@ in the compositor settings for &apos;lxqt-runner&apos;.</source>
     <message>
         <location filename="../providers.cpp" line="382"/>
         <source>History</source>
-        <translation>Тарихы</translation>
+        <translation>Тарих</translation>
     </message>
     <message>
         <location filename="../providers.cpp" line="783"/>
         <source>Copy calculation result to clipboard</source>
-        <translation>Есептеу нәтижесін буферге көшіру</translation>
+        <translation>Есептеу нәтижесін алмасу буферіне көшіру</translation>
     </message>
 </context>
 </TS>
